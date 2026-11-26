@@ -434,6 +434,17 @@ for id = 1, 9 do
     })
 end
 
+hl.bind(mainMod .. " + Tab", hl.dsp.focus({
+    workspace = "previous_per_monitor"
+}), {
+    dont_inhibit = true,
+    description = "Toggle between recent workspaces on the current monitor"
+})
+
+-- hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"), {
+--     description = "Noctalia window switcher"
+-- })
+
 hl.bind(mainMod .. " + up", hl.dsp.focus({
     workspace = "m-1"
 }), {
@@ -578,10 +589,6 @@ hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({
 }), {
     description = 'Cycle to the previous window'
 })
-
--- hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"), {
---     description = "Noctalia window switcher"
--- })
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), {
     -- dont_inhibit = true,
