@@ -109,7 +109,10 @@ local function addSessionWorkspace()
 
     local nextWorkspace = getDefaultWorkspaceLimit() + 1
     for _, workspace in ipairs(hl.get_workspaces()) do
-        nextWorkspace = math.max(nextWorkspace, workspace.id + 1)
+        local id = workspace.id
+        if type(id) == "number" then
+            nextWorkspace = math.max(nextWorkspace, id + 1)
+        end
     end
     keepSessionWorkspace(nextWorkspace, monitor)
     hl.dispatch(hl.dsp.focus({
@@ -120,7 +123,7 @@ end
 
 local function removeCurrentWorkspace()
     local current = hl.get_active_workspace()
-    if hl.get_active_special_workspace() or not current or current.id <= 0 or not current.monitor then
+    if hl.get_active_special_workspace() or not current or type(current.id) ~= "number" or current.id <= 0 or not current.monitor then
         return
     end
 
@@ -129,13 +132,14 @@ local function removeCurrentWorkspace()
     local remaining = 0
     local previous, nextWorkspace
     for _, workspace in ipairs(hl.get_workspaces()) do
-        if workspace.id > 0 and workspace.id ~= currentId and workspace.monitor and workspace.monitor.id == monitor.id then
+        local id = workspace.id
+        if type(id) == "number" and id > 0 and id ~= currentId and workspace.monitor and workspace.monitor.id == monitor.id then
             remaining = remaining + 1
-            if workspace.id < currentId then
-                if not previous or workspace.id > previous.id then
+            if id < currentId then
+                if not previous or id > previous.id then
                     previous = workspace
                 end
-            elseif not nextWorkspace or workspace.id < nextWorkspace.id then
+            elseif not nextWorkspace or id < nextWorkspace.id then
                 nextWorkspace = workspace
             end
         end
@@ -292,8 +296,10 @@ end
 -- ============================================================================
 local defaultWorkspaceLimit = getDefaultWorkspaceLimit()
 for _, workspace in ipairs(hl.get_workspaces()) do
-    if workspace.id > defaultWorkspaceLimit and workspace.monitor then
-        keepSessionWorkspace(workspace.id, workspace.monitor)
+    local id = workspace.id
+    local monitor = workspace.monitor
+    if type(id) == "number" and id > defaultWorkspaceLimit and monitor then
+        keepSessionWorkspace(id, monitor)
     end
 end
 
