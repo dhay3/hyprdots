@@ -9,7 +9,7 @@ function M.hymission()
             plugin = {
                 hymission = {
                     layout_engine = "expose",
-                    vim_keys = 1,
+                    -- vim_keys = 1,
                     niri_mode = 0,
                     workspace_strip_anchor = "left",
                     switch_release_key = "Super_L",

@@ -375,8 +375,12 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"), {
     description = 'Open the terminal, default: kitty'
 })
 
-hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("exec kitty -e yazi || nautilus"), {
-    description = 'Open the file manager, default: yazi'
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd('exec kitty -e yazi || xdg-open "$HOME"'), {
+    description = "Open the default file manager"
+})
+
+hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd('xdg-open "$HOME"'), {
+    description = "Open the default file manager GUI"
 })
 
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("exec kitty -e nvim || code"), {
@@ -534,11 +538,13 @@ hl.bind(mainMod .. " + SHIFT + D", removeCurrentWorkspace, {
 
 hl.bind(mainMod .. " + G", toggleWorkspaceOverview, {
     dont_inhibit = true,
+    allow_input_capture = true,
     description = "Toggle workspace overview"
 })
 
 hl.bind("XF86Launch6", toggleWorkspaceOverview, {
     dont_inhibit = true,
+    allow_input_capture = true,
     description = "Toggle workspace overview (mouse)"
 })
 
