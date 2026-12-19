@@ -1,7 +1,7 @@
 local M = {}
 
 function M.hyprexpo()
-    hl.plugin.load("/home/cc/.config/hypr/hyprexpo.so")
+    -- hl.plugin.load("/home/cc/.config/hypr/hyprexpo.so")
     local colors = require("conf.appearance.colors")
 
     if hl.plugin.hyprexpo ~= nil then
@@ -9,9 +9,9 @@ function M.hyprexpo()
         hl.config({
             plugin = {
                 hyprexpo = {
-                    dynamic_grid = 1,
-                    -- columns = 2,
-                    -- rows = 0,
+                    -- dynamic_grid = 1,
+                    columns = 2,
+                    rows = 0,
                     skip_empty = 0,
                     fill_gaps = 0,
                     gaps_in = 5,
