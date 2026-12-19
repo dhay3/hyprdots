@@ -456,49 +456,49 @@ hl.bind(mainMod .. " + Tab", hl.dsp.focus({
 -- })
 
 hl.bind(mainMod .. " + up", hl.dsp.focus({
-    workspace = "m-1"
+    workspace = "-1"
 }), {
     dont_inhibit = true,
     description = 'Go to the previous workspace'
 })
 
 hl.bind(mainMod .. " + down", hl.dsp.focus({
-    workspace = "m+1"
+    workspace = "+1"
 }), {
     dont_inhibit = true,
     description = 'Go to the next workspace'
 })
 
 hl.bind("XF86Tools", hl.dsp.focus({
-    workspace = "m-1"
+    workspace = "-1"
 }), {
     dont_inhibit = true,
     description = "Go to the previous workspace (mouse)"
 })
 
 hl.bind("XF86Launch5", hl.dsp.focus({
-    workspace = "m+1"
+    workspace = "+1"
 }), {
     dont_inhibit = true,
     description = "Go to the next workspace (mouse)"
 })
 
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({
-    workspace = "m-1"
+    workspace = "-1"
 }), {
     dont_inhibit = true,
     description = 'Go to the previous workspace'
 })
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({
-    workspace = "m+1"
+    workspace = "+1"
 }), {
     dont_inhibit = true,
     description = 'Go to the next workspace'
 })
 
 hl.bind(mainMod .. " + left", hl.dsp.window.move({
-    workspace = "m-1",
+    workspace = "-1",
     follow = true
 }), {
     dont_inhibit = true,
@@ -506,7 +506,7 @@ hl.bind(mainMod .. " + left", hl.dsp.window.move({
 })
 
 hl.bind(mainMod .. " + right", hl.dsp.window.move({
-    workspace = "m+1",
+    workspace = "+1",
     follow = true
 }), {
     dont_inhibit = true,

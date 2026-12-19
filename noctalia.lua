@@ -3,10 +3,10 @@
 local primary = "rgb(cba6f7)"
 local surface = "rgb(1e1e2e)"
 local on_surface = "rgb(cdd6f4)"
-local secondary = "rgb(fab387)"
-local on_secondary = "rgb(11111b)"
+local secondary = "rgb(b4befe)"
+local on_secondary = "rgb(1e1e2e)"
 local error = "rgb(f38ba8)"
-local on_error = "rgb(11111b)"
+local on_error = "rgb(1e1e2e)"
 
 local function apply_theme()
     hl.config({
