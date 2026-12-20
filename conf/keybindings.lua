@@ -121,12 +121,7 @@ local function addSessionWorkspace()
     }))
 end
 
-local function removeCurrentWorkspace()
-    local current = hl.get_active_workspace()
-    if hl.get_active_special_workspace() or not current or type(current.id) ~= "number" or current.id <= 0 or not current.monitor then
-        return
-    end
-
+local function getWorkspaceNeighbors(current)
     local currentId = current.id
     local monitor = current.monitor
     local remaining = 0
@@ -144,6 +139,42 @@ local function removeCurrentWorkspace()
             end
         end
     end
+    return previous, nextWorkspace, remaining
+end
+
+local function focusAdjacentWorkspace(direction)
+    local current = hl.get_active_workspace()
+    if not current or not current.monitor or type(current.id) ~= "number" or current.id <= 0 then
+        return
+    end
+
+    local previous, nextWorkspace = getWorkspaceNeighbors(current)
+    local target = nextWorkspace
+    if direction == "previous" then
+        target = previous
+    end
+    if target then
+        hl.dispatch(hl.dsp.focus({ workspace = tostring(target.id) }))
+    end
+end
+
+local function focusPreviousWorkspace()
+    focusAdjacentWorkspace("previous")
+end
+
+local function focusNextWorkspace()
+    focusAdjacentWorkspace("next")
+end
+
+local function removeCurrentWorkspace()
+    local current = hl.get_active_workspace()
+    if hl.get_active_special_workspace() or not current or type(current.id) ~= "number" or current.id <= 0 or not current.monitor then
+        return
+    end
+
+    local currentId = current.id
+    local monitor = current.monitor
+    local previous, nextWorkspace, remaining = getWorkspaceNeighbors(current)
     if remaining < workspaceRules.minimum then
         return
     end
@@ -455,44 +486,32 @@ hl.bind(mainMod .. " + Tab", hl.dsp.focus({
 --     description = "Noctalia window switcher"
 -- })
 
-hl.bind(mainMod .. " + up", hl.dsp.focus({
-    workspace = "-1"
-}), {
+hl.bind(mainMod .. " + up", focusPreviousWorkspace, {
     dont_inhibit = true,
     description = 'Go to the previous workspace'
 })
 
-hl.bind(mainMod .. " + down", hl.dsp.focus({
-    workspace = "+1"
-}), {
+hl.bind(mainMod .. " + down", focusNextWorkspace, {
     dont_inhibit = true,
     description = 'Go to the next workspace'
 })
 
-hl.bind("XF86Tools", hl.dsp.focus({
-    workspace = "-1"
-}), {
+hl.bind("XF86Tools", focusPreviousWorkspace, {
     dont_inhibit = true,
     description = "Go to the previous workspace (mouse)"
 })
 
-hl.bind("XF86Launch5", hl.dsp.focus({
-    workspace = "+1"
-}), {
+hl.bind("XF86Launch5", focusNextWorkspace, {
     dont_inhibit = true,
     description = "Go to the next workspace (mouse)"
 })
 
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({
-    workspace = "-1"
-}), {
+hl.bind(mainMod .. " + mouse_up", focusPreviousWorkspace, {
     dont_inhibit = true,
     description = 'Go to the previous workspace'
 })
 
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({
-    workspace = "+1"
-}), {
+hl.bind(mainMod .. " + mouse_down", focusNextWorkspace, {
     dont_inhibit = true,
     description = 'Go to the next workspace'
 })
