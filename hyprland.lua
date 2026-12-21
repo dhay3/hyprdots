@@ -10,9 +10,6 @@ require("conf.layouts")
 require("conf.misc")
 require("conf.monitors")
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
-
 
 -- overwrite
 hl.config({

@@ -142,6 +142,25 @@ local function getWorkspaceNeighbors(current)
     return previous, nextWorkspace, remaining
 end
 
+local function focusWorkspaceByIndex(index)
+    local monitor = hl.get_active_monitor()
+    if not monitor then
+        return
+    end
+
+    local ids = {}
+    for _, workspace in ipairs(hl.get_workspaces()) do
+        local id = workspace.id
+        if type(id) == "number" and id > 0 and workspace.monitor and workspace.monitor.id == monitor.id then
+            ids[#ids + 1] = id
+        end
+    end
+    table.sort(ids)
+    if ids[index] then
+        hl.dispatch(hl.dsp.focus({ workspace = tostring(ids[index]) }))
+    end
+end
+
 local function focusAdjacentWorkspace(direction)
     local current = hl.get_active_workspace()
     if not current or not current.monitor or type(current.id) ~= "number" or current.id <= 0 then
@@ -207,16 +226,37 @@ local function removeCurrentWorkspace()
     sessionWorkspaceRules[currentId] = nil
 end
 
+local function runOverview(pluginName, methodName, mode)
+    local ok, message = pcall(function()
+        local plugin = hl.plugin and hl.plugin[pluginName]
+        if not plugin then
+            return pluginName .. " is not loaded. Check hyprpm list."
+        end
+        local method = plugin[methodName]
+        if type(method) ~= "function" then
+            return pluginName .. "." .. methodName .. " is unavailable. Check the plugin version."
+        end
+        method(mode)
+    end)
+
+    if not ok then
+        message = pluginName .. "." .. methodName .. " failed. Check the Hyprland log."
+    end
+    if message then
+        hl.exec_cmd("noctalia msg notification-show 'Hyprland' '" .. message .. "'")
+    end
+end
+
 local function toggleWorkspaceOverview()
-    hl.plugin.hyprexpo.expo("toggle")
+    runOverview("hyprexpo", "expo", "toggle")
 end
 
 local function toggleCurrentWorkspaceWindowsOverview()
-    hl.plugin.hymission.toggle("onlycurrentworkspace")
+    runOverview("hymission", "toggle", "onlycurrentworkspace")
 end
 
 local function toggleAllWorkspacesWindowsOverview()
-    hl.plugin.hymission.toggle("forceall")
+    runOverview("hymission", "toggle", "forceall")
 end
 
 local function toggleWindowMaximized()
@@ -466,12 +506,12 @@ hl.bind(mainMod .. "+ page_down", hl.dsp.window.move({
 -- ============================================================================
 -- Workspaces
 -- ============================================================================
-for id = 1, 9 do
-    hl.bind(mainMod .. " + " .. id, hl.dsp.focus({
-        workspace = tostring(id)
-    }), {
+for index = 1, 9 do
+    hl.bind(mainMod .. " + " .. index, function()
+        focusWorkspaceByIndex(index)
+    end, {
         dont_inhibit = true,
-        description = "Go to workspace " .. id
+        description = "Go to workspace " .. index .. " on the current monitor"
     })
 end
 
