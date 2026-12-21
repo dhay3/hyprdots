@@ -38,3 +38,17 @@ hl.animation({
     bezier = "amethyst",
     style = "slide"
 })
+hl.animation({
+    leaf = "specialWorkspaceIn",
+    enabled = true,
+    speed = 3,
+    bezier = "amethyst",
+    style = "slidevert top"
+})
+hl.animation({
+    leaf = "specialWorkspaceOut",
+    enabled = true,
+    speed = 3,
+    bezier = "amethyst",
+    style = "slidevert bottom"
+})

@@ -18,7 +18,7 @@ function M.hymission()
                     row_spacing = 5,
                     only_active_workspace = 0,
                     only_active_monitor = 0,
-                    show_special = 0,
+                    show_special = 1,
                     show_focus_indicator = 1,
                     backdrop_blur = 1,
                     focus_hover_thickness = 1,

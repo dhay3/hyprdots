@@ -32,6 +32,12 @@ local function add_connected_monitors()
     end
 end
 
+hl.on("workspace.created", function(workspace)
+    if workspace.name == "special:magic" and workspace.is_empty then
+        hl.exec_cmd("kitty", { workspace = "special:magic silent" })
+    end
+end)
+
 hl.on("monitor.added", add_monitor)
 hl.on("monitor.removed", function(monitor)
     for _, rule in ipairs(monitor_rules[monitor.name] or {}) do
