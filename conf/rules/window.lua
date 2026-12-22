@@ -4,6 +4,12 @@ local colors = require("conf.appearance.colors")
 -- general
 -- ============================================================================
 hl.window_rule({
+    name = "game-mode-idle",
+    match = { tag = "hypr-game-mode" },
+    idle_inhibit = "always"
+})
+
+hl.window_rule({
     name = "general-rules",
     match = {
         float = true

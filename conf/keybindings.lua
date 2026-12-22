@@ -37,6 +37,12 @@ hl.bind(mainMod .. " + SHIFT + M", actions.cycleLayout, {
     description = "Cycle layout: dwindle / master / scrolling"
 })
 
+hl.bind(mainMod .. " + CTRL + G", actions.toggleGameMode, {
+    dont_inhibit = true,
+    allow_input_capture = true,
+    description = "Toggle game mode for the active window"
+})
+
 hl.bind("F1", hl.dsp.exec_cmd("flameshot gui"), {
     -- dont_inhibit = true,
     description = 'Take a screenshot'
@@ -330,8 +336,26 @@ hl.bind(mainMod .. " + MINUS", actions.decreaseLayoutRatio, {
 
 hl.bind(mainMod .. " + 0", actions.resetLayoutRatio, {
     dont_inhibit = true,
-    description = "Reset layout ratio"
+    description = "Restore floating window position and size or reset layout ratio"
 })
+
+for key, placement in pairs({
+    [7] = "in the top-left quarter",
+    [8] = "in the top half",
+    [9] = "in the top-right quarter",
+    [4] = "in the left half",
+    [5] = "in the center",
+    [6] = "in the right half",
+    [1] = "in the bottom-left quarter",
+    [2] = "in the bottom half",
+    [3] = "in the bottom-right quarter",
+    [0] = "in the center at 70% size"
+}) do
+    hl.bind(mainMod .. " + ALT + " .. key, actions.placeFloatingWindow(key), {
+        dont_inhibit = true,
+        description = "Place floating window " .. placement
+    })
+end
 
 -- ============================================================================
 -- Mouse

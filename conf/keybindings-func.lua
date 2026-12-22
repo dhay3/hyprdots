@@ -5,8 +5,13 @@ local workspaceRules = require("conf.rules.workspace")
 
 local M = {}
 
+function M.toggleGameMode()
+    local window = hl.get_active_window()
+    hl.exec_cmd('python3 "$HOME/.config/hypr/scripts/game-mode.py" ' .. (window and window.stable_id or "none"))
+end
+
 local sessionWorkspaceRules = {}
-local initialWindowSizes = {}
+local initialWindowGeometry = {}
 
 -- ============================================================================
 -- Workspace helpers
@@ -20,19 +25,94 @@ local function keepSessionWorkspace(id, monitor)
 end
 
 -- ============================================================================
--- Layout and window state
+-- Floating window placement
 -- ============================================================================
-local function rememberWindowSize()
+local function rememberWindowGeometry()
     local window = hl.get_active_window()
-    if window and window.floating and not initialWindowSizes[window.stable_id] then
-        initialWindowSizes[window.stable_id] = {
-            x = window.size.x,
-            y = window.size.y
+    if window and window.floating and window.monitor and (window.fullscreen or 0) == 0
+        and not initialWindowGeometry[window.stable_id] then
+        initialWindowGeometry[window.stable_id] = {
+            x = window.at.x - window.monitor.x,
+            y = window.at.y - window.monitor.y,
+            width = window.size.x,
+            height = window.size.y,
+            monitor = window.monitor.name
         }
     end
     return window
 end
 
+hl.on("window.close", function(window)
+    initialWindowGeometry[window.stable_id] = nil
+end)
+
+local function usableArea(monitor)
+    local r, mode = monitor.reserved, monitor.mode
+    return r.left, r.top, mode.width - r.left - r.right, mode.height - r.top - r.bottom
+end
+
+local function applyGeometry(window, x, y, width, height)
+    local monitor = window.monitor
+    local left, top = monitor.x + x, monitor.y + y
+    if width ~= window.size.x or height ~= window.size.y then
+        hl.dispatch(hl.dsp.window.resize({
+            window = window, x = width, y = height, relative = false
+        }))
+    end
+    hl.dispatch(hl.dsp.window.move({
+        window = window, x = left, y = top, relative = false
+    }))
+end
+
+-- Use keypad positions. A zero axis spans the whole available dimension.
+local function tileAxis(origin, length, side, border)
+    local split = math.floor(length / 2)
+    local start = side > 0 and split or 0
+    local finish = side < 0 and split or length
+    return origin + start + border, finish - start - 2 * border
+end
+
+function M.placeFloatingWindow(key)
+    return function()
+        local window = rememberWindowGeometry()
+        if not window or not window.floating or not window.monitor or (window.fullscreen or 0) ~= 0 then
+            return
+        end
+        local x, y, width, height = usableArea(window.monitor)
+        if key == 5 or key == 0 then
+            local w = key == 5 and window.size.x or math.floor(width * 0.7)
+            local h = key == 5 and window.size.y or math.floor(height * 0.7)
+            applyGeometry(window, x + math.floor((width - w) / 2), y + math.floor((height - h) / 2), w, h)
+            return
+        end
+        local border = hl.get_config("general:border_size")
+        x, width = tileAxis(x, width, (key - 1) % 3 - 1, border)
+        y, height = tileAxis(y, height, 1 - math.floor((key - 1) / 3), border)
+        if width > 0 and height > 0 then
+            applyGeometry(window, x, y, width, height)
+        end
+    end
+end
+
+local function restoreFloatingWindow(window)
+    local saved = initialWindowGeometry[window.stable_id]
+    if not saved or not window.monitor or (window.fullscreen or 0) ~= 0 then
+        return
+    end
+    local x, y, w, h = saved.x, saved.y, saved.width, saved.height
+    if saved.monitor ~= window.monitor.name then
+        local left, top, width, height = usableArea(window.monitor)
+        w, h = math.min(w, width), math.min(h, height)
+        x = math.max(left, math.min(x, left + width - w))
+        y = math.max(top, math.min(y, top + height - h))
+    end
+    applyGeometry(window, x, y, w, h)
+    initialWindowGeometry[window.stable_id] = nil
+end
+
+-- ============================================================================
+-- Layout and window state
+-- ============================================================================
 function M.cycleLayout()
     local layouts = {"dwindle", "master", "scrolling"}
     local current = hl.get_config("general:layout")
@@ -327,7 +407,7 @@ function M.toggleWindowFullscreen()
 end
 
 function M.increaseLayoutRatio()
-    local window = rememberWindowSize()
+    local window = rememberWindowGeometry()
     if not window then
         return
     end
@@ -353,7 +433,7 @@ function M.increaseLayoutRatio()
 end
 
 function M.decreaseLayoutRatio()
-    local window = rememberWindowSize()
+    local window = rememberWindowGeometry()
     if not window then
         return
     end
@@ -384,15 +464,7 @@ function M.resetLayoutRatio()
         return
     end
     if window.floating then
-        local size = initialWindowSizes[window.stable_id]
-        if size then
-            hl.dispatch(hl.dsp.window.resize({
-                window = window,
-                x = size.x,
-                y = size.y,
-                relative = false
-            }))
-        end
+        restoreFloatingWindow(window)
         return
     end
     local layout = window.layout and window.layout.name
