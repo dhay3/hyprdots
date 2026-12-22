@@ -1,27 +1,5 @@
 local M = {}
 
--- local function repairOverviewVisibility()
---     local workspace = hl.get_active_workspace()
---     if not workspace or workspace.special or workspace.has_fullscreen or hl.get_active_special_workspace() then
---         return
---     end
-
---     for _, window in ipairs(hl.get_workspace_windows(workspace)) do
---         if window.mapped and not window.hidden and not window.floating
---             and window.accepts_input and not window.visible and window.fullscreen == 0 then
---             hl.dispatch(hl.dsp.window.alter_zorder({
---                 window = window,
---                 mode = window.active and "top" or "bottom"
---             }))
---         end
---     end
--- end
-
--- hl.on("layer.closed", function(layer)
---     if layer.namespace == "hymission-search" then
---         hl.timer(repairOverviewVisibility, { timeout = 300, type = "oneshot" })
---     end
--- end)
 
 function M.hymission()
     local colors = require("conf.appearance.colors")
