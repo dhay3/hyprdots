@@ -369,12 +369,12 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), {
     description = "Resize the window with the mouse"
 })
 
-hl.bind(mainMod .. " + SHIFT + mouse_up", actions.increaseLayoutRatio, {
+hl.bind(mainMod .. " + ALT + mouse_up", actions.increaseLayoutRatio, {
     dont_inhibit = true,
     description = "Increase window size with the scroll wheel"
 })
 
-hl.bind(mainMod .. " + SHIFT + mouse_down", actions.decreaseLayoutRatio, {
+hl.bind(mainMod .. " + ALT + mouse_down", actions.decreaseLayoutRatio, {
     dont_inhibit = true,
     description = "Decrease window size with the scroll wheel"
 })
