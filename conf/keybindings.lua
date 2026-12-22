@@ -28,7 +28,7 @@ hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd("noctalia msg panel-open launcher
     description = "Open the translator"
 })
 
-hl.bind(mainMod .. "+ DELETE", hl.dsp.exec_cmd("noctalia msg session lock"), {
+hl.bind(mainMod .. " + DELETE", hl.dsp.exec_cmd("noctalia msg session lock"), {
     dont_inhibit = true,
     description = 'Lock the session'
 })
