@@ -140,23 +140,47 @@ local function getWorkspaceNeighbors(current)
     return previous, nextWorkspace, remaining
 end
 
+local function workspaceIdByIndex(monitor, index)
+    if not monitor then
+        return
+    end
+    local ids = {}
+    for _, workspace in ipairs(hl.get_workspaces()) do
+        local id = workspace.id
+        if type(id) == "number" and id > 0 and workspace.monitor and workspace.monitor.id == monitor.id then
+            ids[#ids + 1] = id
+        end
+    end
+    table.sort(ids)
+    return ids[index]
+end
+
 function M.focusWorkspaceByIndex(index)
     return function()
-        local monitor = hl.get_active_monitor()
-        if not monitor then
-            return
+        local id = workspaceIdByIndex(hl.get_active_monitor(), index)
+        if id then
+            hl.dispatch(hl.dsp.focus({ workspace = tostring(id) }))
         end
+    end
+end
 
-        local ids = {}
-        for _, workspace in ipairs(hl.get_workspaces()) do
-            local id = workspace.id
-            if type(id) == "number" and id > 0 and workspace.monitor and workspace.monitor.id == monitor.id then
-                ids[#ids + 1] = id
-            end
-        end
-        table.sort(ids)
-        if ids[index] then
-            hl.dispatch(hl.dsp.focus({ workspace = tostring(ids[index]) }))
+local function moveWindowToWorkspace(window, id, follow)
+    if not id or window.workspace.id == id then
+        return
+    end
+    hl.dispatch(hl.dsp.window.move({
+        window = window,
+        workspace = tostring(id),
+        follow = follow
+    }))
+end
+
+function M.moveWindowToWorkspaceByIndex(index)
+    return function()
+        local window = hl.get_active_window()
+        local current = window and window.workspace
+        if current and type(current.id) == "number" and current.id > 0 then
+            moveWindowToWorkspace(window, workspaceIdByIndex(current.monitor, index), true)
         end
     end
 end
@@ -173,16 +197,12 @@ local function getAdjacentWorkspace(current, direction)
     return nextWorkspace
 end
 
-function M.moveWindowToAdjacentWorkspace(direction)
+function M.moveWindowToAdjacentWorkspace(direction, follow)
     return function()
         local window = hl.get_active_window()
         local target = window and getAdjacentWorkspace(window.workspace, direction)
         if target then
-            hl.dispatch(hl.dsp.window.move({
-                window = window,
-                workspace = tostring(target.id),
-                follow = true
-            }))
+            moveWindowToWorkspace(window, target.id, follow ~= false)
         end
     end
 end

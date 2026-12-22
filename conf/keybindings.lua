@@ -140,6 +140,10 @@ for index = 1, 9 do
         dont_inhibit = true,
         description = "Go to workspace " .. index .. " on the current monitor"
     })
+    hl.bind(mainMod .. " + SHIFT + " .. index, actions.moveWindowToWorkspaceByIndex(index), {
+        dont_inhibit = true,
+        description = "Move window to workspace " .. index .. " on the current monitor and follow"
+    })
 end
 
 hl.bind(mainMod .. " + Tab", hl.dsp.focus({
@@ -181,6 +185,16 @@ hl.bind(mainMod .. " + left", actions.moveWindowToAdjacentWorkspace("previous"),
 hl.bind(mainMod .. " + right", actions.moveWindowToAdjacentWorkspace("next"), {
     dont_inhibit = true,
     description = "Move the window to the next workspace"
+})
+
+hl.bind(mainMod .. " + SHIFT + left", actions.moveWindowToAdjacentWorkspace("previous", false), {
+    dont_inhibit = true,
+    description = "Move window to the previous workspace without following"
+})
+
+hl.bind(mainMod .. " + SHIFT + right", actions.moveWindowToAdjacentWorkspace("next", false), {
+    dont_inhibit = true,
+    description = "Move window to the next workspace without following"
 })
 
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"), {
