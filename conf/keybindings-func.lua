@@ -11,16 +11,6 @@ local initialWindowSizes = {}
 -- ============================================================================
 -- Workspace helpers
 -- ============================================================================
-local function getDefaultWorkspaceLimit()
-    local limit = workspaceRules.minimum
-    for _, monitor in ipairs(hl.get_monitors()) do
-        if not monitor.is_mirror then
-            limit = math.max(limit, (monitor.id + 1) * workspaceRules.minimum)
-        end
-    end
-    return limit
-end
-
 local function keepSessionWorkspace(id, monitor)
     sessionWorkspaceRules[id] = hl.workspace_rule({
         workspace = tostring(id),
@@ -112,13 +102,16 @@ function M.addSessionWorkspace()
         return
     end
 
-    local nextWorkspace = getDefaultWorkspaceLimit() + 1
+    local last = 0
+    for id in pairs(sessionWorkspaceRules) do
+        last = math.max(last, id)
+    end
     for _, workspace in ipairs(hl.get_workspaces()) do
-        local id = workspace.id
-        if type(id) == "number" then
-            nextWorkspace = math.max(nextWorkspace, id + 1)
+        if workspaceRules.is_session_id(workspace.id) then
+            last = math.max(last, workspace.id)
         end
     end
+    local nextWorkspace = workspaceRules.next_session_id(monitor, last)
     keepSessionWorkspace(nextWorkspace, monitor)
     hl.dispatch(hl.dsp.focus({
         workspace = tostring(nextWorkspace),
@@ -395,11 +388,10 @@ end
 -- ============================================================================
 -- States
 -- ============================================================================
-local defaultWorkspaceLimit = getDefaultWorkspaceLimit()
 for _, workspace in ipairs(hl.get_workspaces()) do
     local id = workspace.id
     local monitor = workspace.monitor
-    if type(id) == "number" and id > defaultWorkspaceLimit and monitor then
+    if workspaceRules.is_session_id(id) and monitor then
         keepSessionWorkspace(id, monitor)
     end
 end

@@ -1,6 +1,25 @@
 local workspaces_per_monitor = 4
 local monitor_rules = {}
 
+local range_size = 4 * workspaces_per_monitor
+
+local function default_offset(monitor)
+    local offset = monitor.id * workspaces_per_monitor
+    return offset + math.floor(offset / range_size) * range_size
+end
+
+local function is_session_id(id)
+    return type(id) == "number" and id > 0 and (id - 1) % (2 * range_size) >= range_size
+end
+
+local function next_session_id(monitor, after)
+    local id = math.max(default_offset(monitor) + workspaces_per_monitor, after) + 1
+    if is_session_id(id) then
+        return id
+    end
+    return id + range_size - (id - 1) % range_size
+end
+
 local function add_monitor(monitor)
     if monitor.is_mirror then
         return
@@ -17,7 +36,7 @@ local function add_monitor(monitor)
     rules = {}
     for i = 1, workspaces_per_monitor do
         rules[i] = hl.workspace_rule({
-            workspace = tostring(monitor.id * workspaces_per_monitor + i),
+            workspace = tostring(default_offset(monitor) + i),
             monitor = monitor.name,
             persistent = true,
             default = i == 1,
@@ -51,9 +70,11 @@ add_connected_monitors()
 
 return {
     minimum = workspaces_per_monitor,
+    is_session_id = is_session_id,
+    next_session_id = next_session_id,
     get_default_rule = function(monitor, id)
         local rules = monitor_rules[monitor.name]
-        local index = id - monitor.id * workspaces_per_monitor
+        local index = id - default_offset(monitor)
         return rules and rules[index]
     end
 }
