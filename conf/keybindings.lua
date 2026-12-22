@@ -1,7 +1,6 @@
 -- ============================================================================
 -- Variables
 -- ============================================================================
--- Keep custom callbacks and their state in keybindings-func.lua.
 local actions = require("conf.keybindings-func")
 local mainMod = "SUPER"
 -- local mainMod = "SUPER_L"
@@ -174,16 +173,6 @@ hl.bind("XF86Launch5", actions.focusNextWorkspace, {
     description = "Go to the next workspace (mouse)"
 })
 
-hl.bind(mainMod .. " + mouse_up", actions.focusPreviousWorkspace, {
-    dont_inhibit = true,
-    description = 'Go to the previous workspace'
-})
-
-hl.bind(mainMod .. " + mouse_down", actions.focusNextWorkspace, {
-    dont_inhibit = true,
-    description = 'Go to the next workspace'
-})
-
 hl.bind(mainMod .. " + left", actions.moveWindowToAdjacentWorkspace("previous"), {
     dont_inhibit = true,
     description = "Move the window to the previous workspace"
@@ -340,4 +329,24 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), {
 
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), {
     description = "Resize the window with the mouse"
+})
+
+-- hl.bind(mainMod .. " + mouse_up", actions.focusPreviousWorkspace, {
+--     dont_inhibit = true,
+--     description = 'Go to the previous workspace'
+-- })
+
+hl.bind(mainMod .. " + mouse_up", hl.dsp.workspace.toggle_special("magic"), {
+    dont_inhibit = true,
+    description = "Toggle the magic workspace"
+})
+
+-- hl.bind(mainMod .. " + mouse_down", actions.focusNextWorkspace, {
+--     dont_inhibit = true,
+--     description = 'Go to the next workspace'
+-- })
+
+hl.bind(mainMod .. " + mouse_down", hl.dsp.workspace.toggle_special("magic"), {
+    dont_inhibit = true,
+    description = "Toggle the magic workspace"
 })
