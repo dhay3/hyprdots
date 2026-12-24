@@ -1,11 +1,13 @@
 local M = {}
 
 function M.hyprexpo()
-    -- hl.plugin.load("/home/cc/.config/hypr/hyprexpo.so")
     local colors = require("conf.appearance.colors")
 
-    if hl.plugin.hyprexpo ~= nil then
+    if hl.version() == "0.57.2" then
+        hl.plugin.load("/home/cc/.config/hypr/conf/plugins/hyprexpo-0.57.2")
+    end
 
+    if hl.plugin.hyprexpo ~= nil then
         hl.config({
             plugin = {
                 hyprexpo = {
