@@ -14,6 +14,7 @@ require("conf.monitors")
 -- overwrite
 hl.config({
     general = {
+        -- layout = "scrolling",
         layout = "dwindle"
     },
     dwindle = {

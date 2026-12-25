@@ -265,17 +265,17 @@ for k, v in pairs({
     L = "right",
     H = "left"
 }) do
-    hl.bind(mainMod .. " + SHIFT + " .. k, hl.dsp.focus({
-        direction = v
-    }), {
-        dont_inhibit = true,
-        description = "Go to the " .. v .. " window"
-    })
-    hl.bind(mainMod .. " + " .. k, hl.dsp.window.move({
+    hl.bind(mainMod .. " + SHIFT + " .. k, hl.dsp.window.move({
         direction = v
     }), {
         dont_inhibit = true,
         description = "Move the window to the" .. v
+    })
+    hl.bind(mainMod .. " + " .. k, hl.dsp.focus({
+        direction = v
+    }), {
+        dont_inhibit = true,
+        description = "Go to the " .. v .. " window"
     })
 end
 
