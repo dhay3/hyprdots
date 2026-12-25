@@ -1,3 +1,4 @@
+require("conf.keybindings-submap")
 -- ============================================================================
 -- Variables
 -- ============================================================================
@@ -398,3 +399,5 @@ hl.bind(mainMod .. " + mouse_down", hl.dsp.workspace.toggle_special("magic"), {
     dont_inhibit = true,
     description = "Toggle the magic workspace"
 })
+
+

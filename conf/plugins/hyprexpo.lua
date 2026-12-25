@@ -3,14 +3,15 @@ local M = {}
 function M.hyprexpo()
     local colors = require("conf.appearance.colors")
 
-    if hl.version() == "0.57.2" then
-        hl.plugin.load("/home/cc/.config/hypr/conf/plugins/hyprexpo-0.57.2")
-    end
+    hl.plugin.load("/home/cc/.config/hypr/conf/plugins/hyprexpo-0.57.2")
 
     if hl.plugin.hyprexpo ~= nil then
         hl.config({
             plugin = {
                 hyprexpo = {
+                    overview_mode = "auto",
+                    scrolling_thumbnail_budget = 4,
+                    scrolling_input_debug = 0,
                     -- dynamic_grid = 1,
                     columns = 2,
                     rows = 0,
