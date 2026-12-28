@@ -70,6 +70,7 @@ hl.window_rule({
         class = "^flameshot$",
         title = "^flameshot$"
     },
+    suppress_event = "fullscreen maximize",
     stay_focused = true,
     focus_on_activate = true,
     no_anim = true
