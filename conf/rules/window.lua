@@ -96,6 +96,7 @@ hl.window_rule({
     },
     border_size = 0,
     float = true,
+    keep_aspect_ratio = true,
     pin = true
 })
 
