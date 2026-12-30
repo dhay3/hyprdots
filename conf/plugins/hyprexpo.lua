@@ -3,7 +3,7 @@ local M = {}
 function M.hyprexpo()
     local colors = require("conf.appearance.colors")
 
-    hl.plugin.load("/home/cc/.config/hypr/conf/plugins/hyprexpo-0.57.2")
+    -- hl.plugin.load("/home/cc/.config/hypr/conf/plugins/hyprexpo-0.57.2")
 
     if hl.plugin.hyprexpo ~= nil then
         hl.config({
@@ -23,13 +23,22 @@ function M.hyprexpo()
                     gaps_out = 5,
                     tile_rounding = 15,
                     border_width = 1,
-                    label_enable = 1,
+                    label_enable = 0,
+                    label_bg_enable = 1,
+                    label_position = "center",
+                    label_bg_shape = "circle",
                     label_show = "hover+focus",
+                    window_icon_enable = 1,
+                    window_icon_position = "center",
+                    window_icon_size = 72,
+                    window_icon_bg_enable = 0,
+                    window_icon_bg_rounding = 20,
+                    -- Themes
                     bg_col = "rgb(" .. colors.base .. ")",
                     border_color = "rgb(" .. colors.surface1 .. ")",
-                    border_color_current = "rgb(" .. colors.mauve .. ")",
+                    border_color_current = "none",
                     border_color_focus = "rgb(" .. colors.mauve .. ")",
-                    border_color_hover = "rgba(" .. colors.lavender .. "8c)",
+                    border_color_hover = "rgba(" .. colors.mauve .. "8c)",
                     label_bg_color = "rgba(" .. colors.crust .. "e6)",
                     label_color_default = "rgb(" .. colors.text .. ")",
                     label_color_hover = "rgb(" .. colors.text .. ")",
