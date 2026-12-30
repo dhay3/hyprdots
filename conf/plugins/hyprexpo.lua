@@ -10,6 +10,8 @@ function M.hyprexpo()
             plugin = {
                 hyprexpo = {
                     overview_mode = "auto",
+                    cancel_key = "none",
+                    number_key_mode = "passthrough",
                     scrolling_thumbnail_budget = 4,
                     scrolling_input_debug = 0,
                     -- dynamic_grid = 1,

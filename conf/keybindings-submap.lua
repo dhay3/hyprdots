@@ -62,8 +62,9 @@ hl.define_submap("hyprexpo", function()
         hl.plugin.hyprexpo.kb_selecti(10)
     end)
 
-    hl.bind("catchall", function() end, {
+    hl.bind("catchall", function()
+    end, {
         ignore_mods = true,
-        dont_inhibit = true,
+        dont_inhibit = true
     })
 end)

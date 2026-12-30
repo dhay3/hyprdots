@@ -29,8 +29,8 @@ end
 -- ============================================================================
 local function rememberWindowGeometry()
     local window = hl.get_active_window()
-    if window and window.floating and window.monitor and (window.fullscreen or 0) == 0
-        and not initialWindowGeometry[window.stable_id] then
+    if window and window.floating and window.monitor and (window.fullscreen or 0) == 0 and
+        not initialWindowGeometry[window.stable_id] then
         initialWindowGeometry[window.stable_id] = {
             x = window.at.x - window.monitor.x,
             y = window.at.y - window.monitor.y,
@@ -56,11 +56,17 @@ local function applyGeometry(window, x, y, width, height)
     local left, top = monitor.x + x, monitor.y + y
     if width ~= window.size.x or height ~= window.size.y then
         hl.dispatch(hl.dsp.window.resize({
-            window = window, x = width, y = height, relative = false
+            window = window,
+            x = width,
+            y = height,
+            relative = false
         }))
     end
     hl.dispatch(hl.dsp.window.move({
-        window = window, x = left, y = top, relative = false
+        window = window,
+        x = left,
+        y = top,
+        relative = false
     }))
 end
 
@@ -206,7 +212,8 @@ local function getWorkspaceNeighbors(current)
     local previous, nextWorkspace
     for _, workspace in ipairs(hl.get_workspaces()) do
         local id = workspace.id
-        if type(id) == "number" and id > 0 and id ~= currentId and workspace.monitor and workspace.monitor.id == monitor.id then
+        if type(id) == "number" and id > 0 and id ~= currentId and workspace.monitor and workspace.monitor.id ==
+            monitor.id then
             remaining = remaining + 1
             if id < currentId then
                 if not previous or id > previous.id then
@@ -239,7 +246,9 @@ function M.focusWorkspaceByIndex(index)
     return function()
         local id = workspaceIdByIndex(hl.get_active_monitor(), index)
         if id then
-            hl.dispatch(hl.dsp.focus({ workspace = tostring(id) }))
+            hl.dispatch(hl.dsp.focus({
+                workspace = tostring(id)
+            }))
         end
     end
 end
@@ -290,7 +299,9 @@ end
 local function focusAdjacentWorkspace(direction)
     local target = getAdjacentWorkspace(hl.get_active_workspace(), direction)
     if target then
-        hl.dispatch(hl.dsp.focus({ workspace = tostring(target.id) }))
+        hl.dispatch(hl.dsp.focus({
+            workspace = tostring(target.id)
+        }))
     end
 end
 
@@ -304,7 +315,8 @@ end
 
 function M.removeCurrentWorkspace()
     local current = hl.get_active_workspace()
-    if hl.get_active_special_workspace() or not current or type(current.id) ~= "number" or current.id <= 0 or not current.monitor then
+    if hl.get_active_special_workspace() or not current or type(current.id) ~= "number" or current.id <= 0 or
+        not current.monitor then
         return
     end
 
