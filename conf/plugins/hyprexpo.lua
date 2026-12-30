@@ -43,7 +43,7 @@ function M.hyprexpo()
                     border_color = "rgb(" .. colors.surface1 .. ")",
                     border_color_current = "none",
                     border_color_focus = "rgb(" .. colors.mauve .. ")",
-                    border_color_hover = "rgba(" .. colors.mauve .. "8c)",
+                    border_color_hover = "rgb(" .. colors.mauve .. ")",
                     label_bg_color = "rgba(" .. colors.crust .. "e6)",
                     label_color_default = "rgb(" .. colors.lavender .. ")",
                     label_color_hover = "rgb(" .. colors.lavender .. ")",
